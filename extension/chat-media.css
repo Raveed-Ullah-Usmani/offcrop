@@ -1,0 +1,209 @@
+.ig-chat-media-inline {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  inline-size: 100%;
+  min-width: 0;
+  margin: 6px 0;
+  padding: 0 12px 8px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 17%, transparent);
+  color: inherit;
+  font: 12px/1.4 system-ui, sans-serif;
+}
+
+.ig-chat-media-tabs {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 0.7fr;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+}
+
+.ig-chat-media-tabs button {
+  min-width: 0;
+  padding: 10px 3px 8px;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  color: color-mix(in srgb, currentColor 84%, transparent);
+  cursor: pointer;
+  font: 600 12px/1.2 system-ui, sans-serif;
+  text-align: center;
+}
+
+.ig-chat-media-tabs button[aria-selected="true"] {
+  border-block-end-color: currentColor;
+  color: inherit;
+}
+
+.ig-chat-media-inline button:focus-visible,
+.ig-chat-media-inline a:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: -2px;
+}
+
+.ig-chat-media-inline-content {
+  max-height: min(38vh, 380px);
+  overflow-y: auto;
+}
+
+.ig-chat-media-message {
+  margin: 0;
+  padding: 14px 0;
+}
+
+.ig-chat-media-message[data-loading] {
+  display: grid;
+  place-items: center;
+}
+
+.ig-chat-media-retry {
+  margin-bottom: 4px;
+}
+
+.ig-chat-media-message[data-loading]::before {
+  content: "";
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ig-chat-media-spin 750ms linear infinite;
+}
+
+@keyframes ig-chat-media-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-chat-media-message[data-loading]::before {
+    animation: none;
+  }
+}
+
+.ig-chat-media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px 0 0;
+}
+
+.ig-chat-media-inline .ig-chat-media-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ig-chat-media-tile img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ig-chat-media-badge {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #161616d9;
+  color: #fff;
+}
+
+.ig-chat-media-grid[data-category="links"] {
+  grid-template-columns: 1fr;
+}
+
+.ig-chat-media-inline [data-category="links"] .ig-chat-media-tile {
+  justify-items: start;
+  gap: 2px;
+  aspect-ratio: auto;
+  padding: 9px 10px;
+  font: inherit;
+  text-align: start;
+}
+
+.ig-chat-media-link-path {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ig-chat-media-preview {
+  display: grid;
+  min-height: 75px;
+  padding: 6px 0;
+  place-items: center;
+}
+
+.ig-chat-media-preview img,
+.ig-chat-media-preview video {
+  max-width: 100%;
+  max-height: 30vh;
+  object-fit: contain;
+}
+
+.ig-chat-media-linked {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ig-chat-media-linked p {
+  margin: 0;
+}
+
+.ig-chat-media-preview-button,
+.ig-chat-media-linked a {
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.ig-chat-media-back {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ig-chat-media-back:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.ig-chat-media-back::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.ig-chat-media-inline [hidden] {
+  display: none !important;
+}

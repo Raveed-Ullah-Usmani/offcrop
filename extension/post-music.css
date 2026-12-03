@@ -1,0 +1,245 @@
+[data-instagram-post-music] {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 12px 6px;
+  color: inherit;
+  font: 12px/1.35 system-ui, sans-serif;
+}
+
+[data-instagram-post-music] button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+[data-instagram-post-music] button:hover {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+[data-instagram-post-music] button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+[data-instagram-post-music] .post-music-icon {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+[data-instagram-post-music] .post-music-icon::before,
+[data-instagram-post-music] .post-music-icon::after,
+[data-instagram-post-music] .post-music-waves::before {
+  position: absolute;
+  content: '';
+}
+
+[data-instagram-post-music] .post-music-icon::before {
+  inset: 0;
+  background: currentColor;
+  clip-path: path('M1.2 4.4 H3.4 L6.2 1.5 Q6.9 .9 6.9 1.9 V12.1 Q6.9 13.1 6.2 12.5 L3.4 9.6 H1.2 Q.6 9.6 .6 9 V5 Q.6 4.4 1.2 4.4 Z');
+}
+
+[data-instagram-post-music] .post-music-icon::after {
+  inset: 6.25px -1.5px auto;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+[data-instagram-post-music] [data-playing="true"] .post-music-icon::after {
+  display: none;
+}
+
+[data-instagram-post-music] [data-playing="false"] .post-music-icon::before,
+[data-instagram-post-music] [data-playing="false"] .post-music-waves::before {
+  mask-image: linear-gradient(45deg, #000 calc(50% - 1.4px), transparent 0 calc(50% + 1.4px), #000 0);
+}
+
+[data-instagram-post-music] .post-music-waves::before {
+  inset: 0;
+  background: currentColor;
+  clip-path: path('M8.4 4.2 Q8.9 3.8 9.4 4.3 Q11.6 7 9.4 9.7 Q8.9 10.2 8.4 9.8 Q7.9 9.4 8.3 8.9 Q9.9 7 8.3 5.1 Q7.9 4.6 8.4 4.2 Z M10.5 2.7 Q11 2.3 11.5 2.8 Q14.7 7 11.5 11.2 Q11 11.7 10.5 11.3 Q10 10.9 10.5 10.4 Q13 7 10.5 3.6 Q10 3.1 10.5 2.7 Z');
+}
+
+[data-instagram-post-music] .post-music-credit {
+  min-width: 0;
+  font-weight: 500;
+}
+
+[data-instagram-post-music] .post-music-track {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+[data-instagram-post-music] .post-music-note {
+  flex: none;
+  font-size: 15px;
+  line-height: 1;
+}
+
+[data-instagram-post-music] .post-music-title,
+[data-instagram-post-music] .post-music-native-line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-instagram-post-music] [role="status"]:empty {
+  position: absolute;
+}
+
+[data-instagram-post-music][data-over-photo] {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 0;
+  align-self: start;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+[data-instagram-post-music][data-over-photo] .post-music-credit {
+  position: absolute;
+  left: var(--music-left);
+  top: var(--music-top);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: var(--music-width);
+  color: color-mix(in srgb, currentColor 82%, transparent);
+}
+
+[data-instagram-post-music][data-author-credit] .post-music-credit {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+[data-instagram-post-music][data-author-credit] .post-music-track {
+  gap: 4px;
+}
+
+[data-instagram-post-music][data-author-credit] .post-music-note {
+  font-size: 12px;
+}
+
+[data-offcrop-hide-native-byline] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+[data-instagram-post-music][data-offcrop-cycle-credit] .post-music-credit {
+  height: var(--music-line-height);
+  overflow: hidden;
+}
+
+[data-offcrop-cycle-credit] .post-music-byline {
+  animation: offcrop-byline 3.6s cubic-bezier(.35, 0, .25, 1) infinite;
+}
+
+[data-offcrop-cycle-credit="3"] .post-music-byline {
+  animation-name: offcrop-byline-three;
+  animation-duration: 5.3s;
+}
+
+[data-offcrop-cycle-credit] .post-music-byline:focus-within {
+  animation: none;
+  transform: translateY(var(--offcrop-link-offset));
+}
+
+[data-offcrop-cycle-credit] .post-music-native-line {
+  display: block;
+}
+
+[data-offcrop-cycle-credit] a.post-music-native-line {
+  color: inherit;
+  pointer-events: auto;
+}
+
+[data-offcrop-cycle-credit] :is(.post-music-native-line, .post-music-track) {
+  height: var(--music-line-height);
+  line-height: var(--music-line-height);
+}
+
+@keyframes offcrop-byline {
+  0%, 36% { transform: translateY(0); }
+  43%, 93% { transform: translateY(calc(-1 * var(--music-line-height))); }
+  100% { transform: translateY(calc(-2 * var(--music-line-height))); }
+}
+
+@keyframes offcrop-byline-three {
+  0%, 25% { transform: translateY(0); }
+  29.7%, 57.9% { transform: translateY(calc(-1 * var(--music-line-height))); }
+  62.6%, 95.3% { transform: translateY(calc(-2 * var(--music-line-height))); }
+  100% { transform: translateY(calc(-3 * var(--music-line-height))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-offcrop-cycle-credit] .post-music-byline {
+    animation-timing-function: steps(1, end);
+  }
+}
+
+[data-instagram-post-music][data-over-photo][data-credit-on-photo] .post-music-credit {
+  color: #fff;
+  isolation: isolate;
+  text-shadow: 0 1px 2px #000, 0 0 5px #0009;
+}
+
+[data-instagram-post-music][data-over-photo][data-credit-on-photo]:not([data-author-credit]) .post-music-credit::before {
+  position: absolute;
+  z-index: -1;
+  inset: -5px -10px;
+  background: radial-gradient(ellipse at 48% 50%, #0008, #0005 45%, transparent 75%);
+  content: '';
+}
+
+[data-instagram-post-music][data-over-photo] button,
+[data-instagram-post-music][data-over-photo] [role="status"]:not(:empty) {
+  position: absolute;
+  left: var(--music-right);
+  top: var(--music-bottom);
+  transform: translate(-100%, -100%);
+  color: #fff;
+}
+
+[data-instagram-post-music][data-over-photo] button {
+  background: #383838;
+  pointer-events: auto;
+}
+
+[data-instagram-post-music][data-over-photo] button:hover {
+  background: #484848;
+}
+
+[data-instagram-post-music][data-hide-speaker] button,
+[data-instagram-post-music][data-hide-speaker] [role="status"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+[data-instagram-post-music][data-over-photo] [role="status"]:not(:empty) {
+  top: calc(var(--music-bottom) - 38px);
+  width: max-content;
+  max-width: var(--music-width);
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgb(16 16 16 / 76%);
+  backdrop-filter: blur(7px);
+}

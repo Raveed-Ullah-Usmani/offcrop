@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Offcrop for Instagram",
+  "version": "0.1.0",
+  "description": "Bring Instagram app features to the web. Hear music on photo posts and browse shared media in chats.",
+  "icons": {
+    "16": "icons/offcrop-16.png",
+    "48": "icons/offcrop-48.png",
+    "128": "icons/offcrop-128.png"
+  },
+  "permissions": ["storage"],
+  "minimum_chrome_version": "126",
+  "background": {
+    "scripts": ["chat-cache.js"],
+    "service_worker": "chat-cache.js"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "instagram-post-music@local-extension",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["authenticationInfo", "personallyIdentifyingInfo", "websiteActivity"]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "js": ["post-music.js", "chat-history.js", "chat-cache.js", "chat-media.js"],
+      "css": ["post-music.css", "chat-media.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

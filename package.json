@@ -1,0 +1,11 @@
+{
+  "name": "instagram-post-music",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "package:release": "node scripts/package-release.mjs"
+  },
+  "devDependencies": { "playwright-core": "1.65.2" }
+}
